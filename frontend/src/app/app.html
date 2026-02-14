@@ -1,0 +1,50 @@
+<div class="app-container">
+
+  <aside class="sidebar" [class.active]="menuOpen" *ngIf="usuarioLogueado">
+    <div class="sidebar-brand">
+      <span>Micromercado</span>
+    </div>
+
+    <nav class="sidebar-menu">
+      <div *ngIf="esAdmin()">
+        <p class="menu-label text-muted px-3 mt-3"><small>SISTEMA</small></p>
+        <a routerLink="/admin" class="menu-item">
+          <i class="fas fa-users"></i> Usuarios
+        </a>
+        <a routerLink="/roles" class="menu-item">
+          <i class="fas fa-user-tag"></i> Roles
+        </a>
+      </div>
+
+      <p class="menu-label text-muted px-3 mt-3"><small>OPERACIONES</small></p>
+      
+      <a *ngIf="usuarioLogueado.Rol === 'Cajero' || esAdmin()" routerLink="/caja" class="menu-item">
+        <i class="fas fa-cash-register"></i> Caja
+      </a>
+
+      <a *ngIf="usuarioLogueado.Rol === 'Bodeguero' || esAdmin()" routerLink="/bodega" class="menu-item">
+        <i class="fas fa-boxes"></i> Bodega
+      </a>
+
+      <hr>
+      <a (click)="logout()" class="menu-item text-danger" style="cursor:pointer">
+        <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+      </a>
+    </nav>
+  </aside>
+
+  <div class="main-wrapper">
+    <header class="top-header" *ngIf="usuarioLogueado">
+      <button class="header-toggle" (click)="toggleMenu()">☰</button>
+      <div class="user-info ms-auto px-3">
+        <strong>{{ usuarioLogueado.Usuario }}</strong> 
+        <small class="badge bg-secondary ms-2">{{ usuarioLogueado.Rol }}</small>
+      </div>
+    </header>
+
+    <main class="page-content" [class.no-padding]="!usuarioLogueado">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+
+</div>

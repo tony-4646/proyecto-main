@@ -1,0 +1,53 @@
+<p>admin works!</p>
+<div class="d-flex" id="wrapper">
+  <div class="bg-dark text-white border-end" id="sidebar-wrapper" style="min-width: 250px; min-height: 100vh;">
+    <div class="sidebar-heading text-center py-4 primary-text fs-4 fw-bold text-uppercase border-bottom">
+      <i class="fas fa-store me-2"></i>Munoz Market
+    </div>
+    <div class="list-group list-group-flush my-3">
+      <a (click)="cambiarSeccion('usuarios')" 
+         class="list-group-item list-group-item-action bg-transparent text-white fw-bold"
+         [class.active-link]="seccionActual === 'usuarios'" style="cursor: pointer;">
+        <i class="fas fa-users me-2"></i> Gestión de Usuarios
+      </a>
+
+      <a (click)="cambiarSeccion('reportes')" 
+         class="list-group-item list-group-item-action bg-transparent text-white fw-bold"
+         [class.active-link]="seccionActual === 'reportes'" style="cursor: pointer;">
+        <i class="fas fa-chart-line me-2"></i> Reportes e Inventario
+      </a>
+
+      <a (click)="logout()" class="list-group-item list-group-item-action bg-transparent text-danger fw-bold mt-5" style="cursor: pointer;">
+        <i class="fas fa-power-off me-2"></i> Cerrar Sesión
+      </a>
+    </div>
+  </div>
+
+  <div id="page-content-wrapper" class="w-100">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white py-3 px-4 shadow-sm">
+      <div class="d-flex align-items-center">
+        <h3 class="fs-4 m-0">Panel de Administración</h3>
+      </div>
+      <div class="ms-auto">
+        <span class="text-muted me-2">Bienvenido,</span>
+        <strong class="text-primary">{{ usuarioLogueado?.Usuario }}</strong>
+        <span class="badge bg-primary ms-2">{{ usuarioLogueado?.Rol }}</span>
+      </div>
+    </nav>
+
+    <div class="container-fluid px-4">
+      
+      <div *ngIf="seccionActual === 'usuarios'" class="mt-4 animate__animated animate__fadeIn">
+        <app-usuarios></app-usuarios>
+      </div>
+
+      <div *ngIf="seccionActual === 'reportes'" class="mt-4 text-center">
+        <div class="alert alert-info">
+          <h4>Módulo de Reportes</h4>
+          <p>Aquí integraremos próximamente las vistas de Stock Bajo y Vencimientos.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
